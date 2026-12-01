@@ -7,6 +7,7 @@
 ## 主要功能
 
 - 根据指定文件夹和日期格式，打开当天已有的日记。
+- 从 Markdown 模板创建新笔记，可指定默认文件夹并保存为可复用预设。
 - 添加库内文件入口，包括非 Markdown 文件；目标已在主编辑区打开时复用原标签。
 - 用普通文本、文件名或文件属性显示主副标题；属性标题过长时可设置简称，不改动笔记。
 - 显示目标笔记的未完成任务数，或用完成度饼图替代图标；文件条目与今日日记均可使用。
@@ -21,13 +22,15 @@
 
 ## 环境与发布状态
 
-需要 **Obsidian 1.8.7 或更新版本**，当前发布版本为 [**0.24.0**](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.24.0)。
+需要 **Obsidian 1.8.7 或更新版本**，当前发布版本为 [**0.25.2**](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.25.2)。
 
 桌面端已在 macOS、Obsidian 1.14.5 上完成验收；移动端也已完成验收，未发现问题。基本功能不需要安装其他第三方插件。
 
-## 手动安装
+## 安装
 
-从 [0.24.0 发布页](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.24.0)下载 [ctz-today-sidebar.zip](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/download/0.24.0/ctz-today-sidebar.zip)，其中包含运行文件和 LICENSE。官方目录提交是下一步，目前请手动安装。
+在 **设置 → 第三方插件 → 浏览** 中搜索 **Today Sidebar**，选择 **安装** 后 **启用**。插件已收录于官方目录，但尚未经 Obsidian 团队人工审核。
+
+如需手动安装，从 [0.25.2 发布页](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.25.2)下载 [ctz-today-sidebar.zip](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/download/0.25.2/ctz-today-sidebar.zip)，其中包含运行文件和 LICENSE。
 
 1. 解压下载的 ZIP，得到 `ctz-today-sidebar` 文件夹。
 2. 将整个文件夹放入库的插件目录（通常为 `.obsidian/plugins/`），路径应类似 `.obsidian/plugins/ctz-today-sidebar/main.js`。
@@ -78,7 +81,7 @@
 
 ## 数据与设置
 
-插件在库的插件配置目录保存自身设置，读取目标文件元数据及任务状态用于显示，并在点击入口时打开文件。插件不创建日记或修改笔记正文；删除入口或预设也不会删除目标文件。旧版本设置会在迁移时保留。
+插件在库的插件配置目录保存自身设置，读取目标文件元数据及任务状态用于显示，并在点击入口时打开文件。插件不会自动创建当天日记，也不修改已有笔记正文；**创建文件** 仅在你确认后按所选模板写入新笔记。删除入口或预设也不会删除目标文件。旧版本设置会在迁移时保留。
 
 ### 隐私与集成边界
 
