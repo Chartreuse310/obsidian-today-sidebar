@@ -7,6 +7,7 @@ Keep today's daily note and frequently used files together in Obsidian's left si
 ## Features
 
 - Open today's existing daily note using a configurable folder and date format.
+- Create a new note from a Markdown template, with an optional default folder and reusable presets.
 - Add shortcuts to files in your vault, including non-Markdown files. Reuse an open tab in the main editor when possible.
 - Use custom text, file names, or frontmatter properties for titles and subtitles. Shorten long property titles without editing the note.
 - Display a Markdown file's unfinished task count or show completed tasks as a progress ring; this works for file shortcuts and for today's daily note.
@@ -21,13 +22,15 @@ Keep today's daily note and frequently used files together in Obsidian's left si
 
 ## Requirements and availability
 
-Requires **Obsidian 1.8.7 or later**. Latest release: [**0.24.0**](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.24.0).
+Requires **Obsidian 1.8.7 or later**. Latest release: [**0.25.2**](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.25.2).
 
 Desktop acceptance testing has passed on macOS with Obsidian 1.14.5. Mobile acceptance testing has also been completed without reported issues. No other community plugin is required.
 
-## Manual installation
+## Installation
 
-Download [ctz-today-sidebar.zip](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/download/0.24.0/ctz-today-sidebar.zip) from the [0.24.0 release](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.24.0). The ZIP contains the runtime files and LICENSE. Community directory submission is the next step; use manual installation for now.
+Install from **Settings → Community plugins → Browse**, search for **Today Sidebar**, then select **Install** and **Enable**. The plugin is listed in the community directory; it has not yet been manually reviewed by Obsidian staff.
+
+To install manually, download [ctz-today-sidebar.zip](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/download/0.25.2/ctz-today-sidebar.zip) from the [0.25.2 release](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.25.2). The ZIP contains the runtime files and LICENSE.
 
 1. Unzip the download to get the `ctz-today-sidebar` folder.
 2. Move that entire folder into your vault's plugin directory, normally `.obsidian/plugins/`. The result should include `.obsidian/plugins/ctz-today-sidebar/main.js`.
@@ -78,7 +81,7 @@ A count of `0` means no unfinished tasks, `…` means metadata is pending, and `
 
 ## Data and settings
 
-Today Sidebar saves its own settings in the vault's plugin configuration. It reads configured file metadata and task statuses for display, and opens files when you select a shortcut. It does not create daily notes or edit note contents. Removing a shortcut or preset does not delete its target file. Existing settings from earlier versions are preserved through migration.
+Today Sidebar saves its own settings in the vault's plugin configuration. It reads configured file metadata and task statuses for display, and opens files when you select a shortcut. It does not create today's daily note automatically or edit existing note contents; **Create file** writes a new note from the template you choose only after you confirm. Removing a shortcut or preset does not delete its target file. Existing settings from earlier versions are preserved through migration.
 
 ### Privacy and integrations
 

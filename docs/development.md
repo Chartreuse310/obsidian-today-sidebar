@@ -31,8 +31,10 @@ The local `main` branch tracks `origin/main` and uses the same public history. B
 ```sh
 git switch main
 git pull --ff-only
-git switch -c codex/describe-the-change
+git switch -c feat/describe-the-change
 ```
+
+Name the branch with the change type and a short description, for example `feat/`, `fix/`, `docs/`, or `chore/`.
 
 Open a pull request against `main`. The Checks workflow runs the full test suite and packaging on pull requests and pushes to `main`. Review the changes and check the results before merging; squash merging keeps each contribution in one commit. After merging on GitHub, switch to a clean local `main` and run `git pull --ff-only`. Do not cherry-pick the same change into `main` beforehand.
 
@@ -42,7 +44,7 @@ Merging a pull request does not publish a plugin release. The Release workflow r
 
 ## Runtime boundaries
 
-Normal vault file lookup and metadata use public Obsidian APIs. Settings use `Plugin.loadData()` and `Plugin.saveData()`. The plugin does not edit note contents or create missing daily notes.
+Normal vault file lookup and metadata use public Obsidian APIs. Settings use `Plugin.loadData()` and `Plugin.saveData()`. The plugin does not edit existing note contents or create today's daily note automatically; creating a note from a template writes a new file only after an explicit user action.
 
 The optional Custom Icons integration uses a non-public plugin lookup, guarded by contract version 1 and method checks, with built-in icon fallback. Tasks integration reads saved status settings from the current vault configuration directory and never writes them. See the user documentation for the data-access details.
 
@@ -50,7 +52,7 @@ The optional Custom Icons integration uses a non-public plugin lookup, guarded b
 
 Keep the plugin id `ctz-today-sidebar` and existing settings compatible. Feature changes use a minor version and compatible fixes a patch version. Documentation-only changes do not change the runtime version.
 
-The current source version matches the latest published release, [0.24.0](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.24.0). It was published after maintainer acceptance and automated release verification. A version bump or merge alone does not publish a release.
+The current source version matches the latest published release, [0.25.2](https://github.com/Chartreuse310/obsidian-today-sidebar/releases/tag/0.25.2). It was published after maintainer acceptance and automated release verification. A version bump or merge alone does not publish a release.
 
 ```sh
 npm version patch --no-git-tag-version
