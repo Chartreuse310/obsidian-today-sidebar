@@ -31,8 +31,10 @@ The local `main` branch tracks `origin/main` and uses the same public history. B
 ```sh
 git switch main
 git pull --ff-only
-git switch -c codex/describe-the-change
+git switch -c feat/describe-the-change
 ```
+
+Name the branch with the change type and a short description, for example `feat/`, `fix/`, `docs/`, or `chore/`.
 
 Open a pull request against `main`. The Checks workflow runs the full test suite and packaging on pull requests and pushes to `main`. Review the changes and check the results before merging; squash merging keeps each contribution in one commit. After merging on GitHub, switch to a clean local `main` and run `git pull --ff-only`. Do not cherry-pick the same change into `main` beforehand.
 
